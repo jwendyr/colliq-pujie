@@ -1,0 +1,6 @@
+fonts/ColliqPujie-Regular.ttf cases 115 failures 0 []
+  i/pepet clearance above base ink (units): min 72 max 104.0
+  u clearance below base ink (units): min 44 max 66.33333333333334
+fonts/ColliqPujie-Regular.otf cases 115 failures 0 []
+  i/pepet clearance above base ink (units): min 72 max 104.25
+  u clearance below base ink (units): min 44 max 65.95948164509574

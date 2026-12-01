@@ -1,0 +1,45 @@
+{
+ "font": "fonts/ColliqPujie-Regular.otf",
+ "lh": 2.1,
+ "title": "Colliq Pujié: Lontara (Buginese) handwriting font",
+ "meta": "Colliq Pujie Regular 1.000 · OFL 1.1 · Unicode Buginese U+1A00–U+1A1E · traced from the hand in Colliq Pujié’s I La Galigo manuscript NBG-Boeg 188 (Leiden University Libraries, Public Domain Mark 1.0)",
+ "rows": [
+  {
+   "label": "Consonants (23)",
+   "size": 64,
+   "text": "ᨀ ᨁ ᨂ ᨃ ᨄ ᨅ ᨆ ᨇ ᨈ ᨉ ᨊ ᨋ ᨌ ᨍ ᨎ ᨏ ᨐ ᨑ ᨒ ᨓ ᨔ ᨕ ᨖ"
+  },
+  {
+   "label": "Vowel signs on ka: a i u é o ě",
+   "size": 72,
+   "text": "ᨀ ᨀᨗ ᨀᨘ ᨀᨙ ᨀᨚ ᨀᨛ"
+  },
+  {
+   "label": "I La Galigo, vol. 1 scan 13, line 1",
+   "size": 48,
+   "text": "ᨕᨉ ᨈᨓ ᨒᨚᨅ ᨒᨈ ᨑᨎᨚᨅᨘ ᨄᨙ ᨅᨘᨑᨘᨕᨙ ᨂᨂᨙ ᨞ ᨑᨅᨗᨐ ᨑᨙ ᨄᨚᨄ ᨑᨛᨄᨕ ᨞ ᨔᨗᨐᨑᨙ",
+   "latin": "ada tawa loba lata ranyobu pe burue ngange · rabiya ré popa repaa · siyaré"
+  },
+  {
+   "label": "From the manuscript (OCR draft, vol. 1)",
+   "size": 34,
+   "text": "ᨒᨑᨗ ᨁᨄ ᨊᨄ ᨅᨓᨚ ᨕᨔ ᨑᨆ ᨒᨗᨄᨗ ᨒᨈᨘ ᨈᨈ ᨊᨌ ᨒᨗᨒᨒᨗ ᨀᨚ ᨒᨆᨚ ᨈᨒᨚ ᨂᨆᨉᨗ ᨊ ᨈᨚᨊᨗ ᨁ ᨑᨗᨔᨚ ᨉᨒ ᨔᨀᨗᨌ ᨊ ᨆᨅᨗ ᨓᨚᨊ ᨄᨕ"
+  },
+  {
+   "label": "Text sizes 28 / 20 / 16 px",
+   "size": 28,
+   "text": "ᨕᨉ ᨈᨓ ᨒᨚᨅ ᨒᨈ ᨑᨎᨚᨅᨘ ᨄᨙ ᨅᨘᨑᨘᨕᨙ ᨂᨂᨙ ᨞ ᨑᨅᨗᨐ ᨑᨙ ᨄᨚᨄ ᨑᨛᨄᨕ ᨞ ᨔᨗᨐᨑᨙ"
+  },
+  {
+   "label": "",
+   "size": 20,
+   "text": "ᨕᨉ ᨈᨓ ᨒᨚᨅ ᨒᨈ ᨑᨎᨚᨅᨘ ᨄᨙ ᨅᨘᨑᨘᨕᨙ ᨂᨂᨙ ᨞ ᨑᨅᨗᨐ ᨑᨙ ᨄᨚᨄ ᨑᨛᨄᨕ ᨞ ᨔᨗᨐᨑᨙ"
+  },
+  {
+   "label": "",
+   "size": 16,
+   "text": "ᨕᨉ ᨈᨓ ᨒᨚᨅ ᨒᨈ ᨑᨎᨚᨅᨘ ᨄᨙ ᨅᨘᨑᨘᨕᨙ ᨂᨂᨙ ᨞ ᨑᨅᨗᨐ ᨑᨙ ᨄᨚᨄ ᨑᨛᨄᨕ ᨞ ᨔᨗᨐᨑᨙ"
+  }
+ ],
+ "footer": "Copyright 2026 Johannes Wendy Rostandy / Peterpan Corp, Reserved Font Name “Colliq Pujie”. Licensed under the SIL Open Font License 1.1. Default Lontara face on ilagaligo.com."
+}

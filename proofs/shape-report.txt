@@ -1,0 +1,33 @@
+Colliq Pujié shape tests (uharfbuzz, guessed script=bugi)
+font /workspace/colliq-pujie-font/fonts/ColliqPujie-Regular.ttf  upm=1000 xHeight=390 ascent=1610 descent=-980
+ka+i               ᨀᨗ -> uni1A00:adv=1378,dx=0,dy=0  uni1A17:adv=0,dx=-689,dy=395
+ka+u               ᨀᨘ -> uni1A00:adv=1378,dx=0,dy=0  uni1A18:adv=0,dx=-429,dy=-174
+ka+é               ᨀᨙ -> uni1A19:adv=403,dx=0,dy=0  uni1A00:adv=1378,dx=0,dy=0
+ka+o               ᨀᨚ -> uni1A00:adv=1378,dx=0,dy=0  uni1A1A:adv=386,dx=0,dy=0
+ka+pepet           ᨀᨛ -> uni1A00:adv=1378,dx=0,dy=0  uni1A1B:adv=0,dx=-689,dy=395
+ga+i               ᨁᨗ -> uni1A01:adv=912,dx=0,dy=0  uni1A17:adv=0,dx=-456,dy=1208
+nga+i              ᨂᨗ -> uni1A02:adv=945,dx=0,dy=0  uni1A17:adv=0,dx=-473,dy=1219
+ngka+i             ᨃᨗ -> uni1A03:adv=1042,dx=0,dy=0  uni1A17:adv=0,dx=-521,dy=590
+pa+u               ᨄᨘ -> uni1A04:adv=966,dx=0,dy=0  uni1A18:adv=0,dx=-305,dy=32
+nra+u              ᨋᨘ -> uni1A0B:adv=1140,dx=0,dy=0  uni1A18:adv=0,dx=-358,dy=-737
+nyca+é             ᨏᨙ -> uni1A19:adv=403,dx=0,dy=0  uni1A0F:adv=1324,dx=0,dy=0
+ha+o               ᨖᨚ -> uni1A16:adv=1270,dx=0,dy=0  uni1A1A:adv=386,dx=0,dy=0
+mpa+é              ᨇᨙ -> uni1A19:adv=403,dx=0,dy=0  uni1A07:adv=1031,dx=0,dy=0
+i alone            ᨗ -> uni25CC:adv=700,dx=0,dy=0  uni1A17:adv=0,dx=-350,dy=692
+é alone            ᨙ -> uni1A19:adv=403,dx=0,dy=0  uni25CC:adv=700,dx=0,dy=0
+pallawa            ᨞ -> pallawa:adv=338,dx=0,dy=0
+real perétiwi      ᨄᨙᨑᨙᨈᨗᨓᨗ -> uni1A19:adv=403,dx=0,dy=0  uni1A04:adv=966,dx=0,dy=0  uni1A19:adv=403,dx=0,dy=0  uni1A11:adv=1064,dx=0,dy=0  uni1A08:adv=923,dx=0,dy=0  uni1A17:adv=0,dx=-461,dy=634  uni1A13:adv=1075,dx=0,dy=0  uni1A17:adv=0,dx=-538,dy=406
+real pulawengé     ᨄᨘᨒᨓᨛᨂᨙ -> uni1A04:adv=966,dx=0,dy=0  uni1A18:adv=0,dx=-305,dy=32  uni1A12:adv=1161,dx=0,dy=0  uni1A13:adv=1075,dx=0,dy=0  uni1A1B:adv=0,dx=-538,dy=406  uni1A19:adv=403,dx=0,dy=0  uni1A02:adv=945,dx=0,dy=0
+real tomarajaé     ᨈᨚᨆᨑᨍᨕᨙ -> uni1A08:adv=923,dx=0,dy=0  uni1A1A:adv=386,dx=0,dy=0  uni1A06:adv=966,dx=0,dy=0  uni1A11:adv=1064,dx=0,dy=0  uni1A0D:adv=880,dx=0,dy=0  uni1A19:adv=403,dx=0,dy=0  uni1A15:adv=1356,dx=0,dy=0
+real sawérigad     ᨔᨓᨙᨑᨗᨁᨉ -> uni1A14:adv=782,dx=0,dy=0  uni1A19:adv=403,dx=0,dy=0  uni1A13:adv=1075,dx=0,dy=0  uni1A11:adv=1064,dx=0,dy=0  uni1A17:adv=0,dx=-532,dy=493  uni1A01:adv=912,dx=0,dy=0  uni1A09:adv=880,dx=0,dy=0
+real makurainé     ᨆᨀᨘᨑᨕᨗᨊᨙ -> uni1A06:adv=966,dx=0,dy=0  uni1A00:adv=1378,dx=0,dy=0  uni1A18:adv=0,dx=-429,dy=-174  uni1A11:adv=1064,dx=0,dy=0  uni1A15:adv=1356,dx=0,dy=0  uni1A17:adv=0,dx=-678,dy=536  uni1A19:adv=403,dx=0,dy=0  uni1A0A:adv=793,dx=0,dy=0
+ka é ka            ᨀᨙᨀ -> uni1A19:adv=403,dx=0,dy=0  uni1A00:adv=1378,dx=0,dy=0  uni1A00:adv=1378,dx=0,dy=0
+
+Limits / notes:
+- é (U+1A19) and o (U+1A1A) are spacing letters; HarfBuzz bugi shaper reorders é before the base. No GSUB in this font.
+- i/u/pepet are GPOS marks (GDEF mark class). Combined-mark stacks (i+pepet) have no mkmk; rare in Buginese.
+- Isolated marks get a dotted-circle (U+25CC) from the shaper.
+- Letters with tall hooks (ga, pa, nga, nra) carry i/pepet at the hook tip, matching the v11b specimen core+gap rule.
+- This hand is wide per letter (ka advance 1.38 em vs Noto ka ~0.68 em); the font is scaled so real Lontara text runs ~0.46 em per character (LaGaligo Sureq 0.45, Noto 0.48) at the same CSS size.
+- Contours: PostScript winding in the OTF (outers CCW, counters CW), reversed in the TTF; nesting depth is measured by containment, so the sa/ha counters stay open under nonzero fill.
+All automatic shape checks passed.
