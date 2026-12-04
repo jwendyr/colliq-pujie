@@ -47,8 +47,8 @@ FAMILY = "Colliq Pujie"
 FAMILY_DISPLAY = "Colliq Pujié"
 STYLE = "Regular"
 PS = "ColliqPujie-Regular"
-VERSION = "1.000"
-VERSION_DOT = 1.0
+VERSION = "1.001"
+VERSION_DOT = 1.001
 
 UNI = {
     "ka": 0x1A00, "ga": 0x1A01, "nga": 0x1A02, "ngka": 0x1A03,
@@ -255,8 +255,55 @@ def ink_stats(g):
     return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
 
 
+
+def strip_nya_leftover_i_mark(g, key):
+    """Drop leftover i/pepet ink isolated above nya.
+
+    The v11b approved pick is a nya+i crop (nya__1A0E-1A17__50_19_002.png).
+    keep_all_crop preserves that i-dot, so 1.000 traced it as a third contour.
+    Called before tracing so a future rebuild does not put the dot back, and so
+    g.core (GPOS top anchor) is measured from the body, not the leftover mark.
+    Vertical placement is unchanged: xf uses y_top, not the ink bbox.
+    """
+    if key != "nya":
+        return g
+    rgba = g.rgba
+    alpha = rgba[:, :, 3]
+    n, lab, st, _ = cv2.connectedComponentsWithStats((alpha > 40).astype(np.uint8), 8)
+    if n <= 2:
+        return g
+    comps = []
+    for i in range(1, n):
+        x, y, w, h, area = map(int, st[i])
+        comps.append({"i": i, "x": x, "y": y, "w": w, "h": h, "a": area})
+    body = max(comps, key=lambda c: c["a"])
+    drop = []
+    for c in comps:
+        # image y grows downward; a component wholly above the body with a gap
+        if c["i"] != body["i"] and c["y"] + c["h"] < body["y"] - 2:
+            drop.append(c)
+    if not drop:
+        return g
+    keep_ids = {c["i"] for c in comps if c not in drop}
+    mask = np.isin(lab, list(keep_ids))
+    mask = cv2.dilate(mask.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    out = rgba.copy()
+    out[:, :, 3] = np.where(mask, out[:, :, 3], 0)
+    g.rgba = out
+    a = out[:, :, 3] > 40
+    ys, xs = np.where(a)
+    g.core = (
+        (int(xs.min()), int(ys.min() + g.y_top), int(xs.max() + 1), int(ys.max() + 1 + g.y_top))
+        if len(xs) else g.core
+    )
+    for c in drop:
+        print(f"  stripped leftover mark on {key}: y={c['y']}..{c['y']+c['h']} area={c['a']}")
+    return g
+
+
 def build_glyph(key, g):
     """Return dict with name, uni, advance, lsb, recording pen, bounds, kind."""
+    g = strip_nya_leftover_i_mark(g, key)
     name = "pallawa" if key == "pallawa" else f"uni{UNI[key]:04X}"
     curves = trace_ink(g.rgba)
     if not curves:
@@ -385,7 +432,7 @@ def _names():
         0: COPYRIGHT,
         1: FAMILY,
         2: STYLE,
-        3: f"1.000;Ppan;{PS}",
+        3: f"{VERSION};Ppan;{PS}",
         4: full_display,
         5: f"Version {VERSION}",
         6: PS,

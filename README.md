@@ -3,7 +3,7 @@
 A Lontara (Unicode Buginese) handwriting font traced from the hand in Colliq Pujié’s I La Galigo manuscript,
 **NBG-Boeg 188** (Leiden University Libraries, scans under Public Domain Mark 1.0).
 
-- Family **Colliq Pujie** (display name *Colliq Pujié*), PostScript `ColliqPujie-Regular`, version 1.000
+- Family **Colliq Pujie** (display name *Colliq Pujié*), PostScript `ColliqPujie-Regular`, version 1.001
 - License: **SIL Open Font License 1.1** (`OFL.txt`), Reserved Font Name “Colliq Pujie”
 - Copyright 2026 Johannes Wendy Rostandy / Peterpan Corp
 - Default Lontara typeface on [ilagaligo.com](https://ilagaligo.com/) (since site v95, 2026-12-01)
@@ -81,6 +81,10 @@ PYTHONPATH=/workspace/fontlibs python3 source/verify_holes.py fonts/ColliqPujie-
 PYTHONPATH=/workspace/fontlibs python3 source/proof_page.py
 python3 source/specimen.py source/specimen-colliq.json ColliqPujie-specimen.png   # needs playwright + chromium
 ```
+
+## Changelog
+
+- **1.001** (2026-12-03): Removed a leftover *i* dot that had been traced into *nya* (U+1A0E). The v11b source pick is a nya+i crop (`nya__1A0E-1A17__50_19_002.png`); `keep_all_crop` kept the mark, so 1.000 drew it as a third contour above the body and placed the GPOS top anchor off that ink. Only that contour and the *nya* top anchor (774 → 447) changed; advance, sidebearings, and every other glyph are unchanged. Future rebuilds strip the leftover mark in `source/build_font.py` before tracing. The surgical patch used for 1.001 is `source/fix_nya_dot.py`.
 
 ## About the name and the claim
 
