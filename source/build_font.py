@@ -47,8 +47,8 @@ FAMILY = "Colliq Pujie"
 FAMILY_DISPLAY = "Colliq Pujié"
 STYLE = "Regular"
 PS = "ColliqPujie-Regular"
-VERSION = "1.001"
-VERSION_DOT = 1.001
+VERSION = "1.002"
+VERSION_DOT = 1.002
 
 UNI = {
     "ka": 0x1A00, "ga": 0x1A01, "nga": 0x1A02, "ngka": 0x1A03,
@@ -264,6 +264,9 @@ def strip_nya_leftover_i_mark(g, key):
     Called before tracing so a future rebuild does not put the dot back, and so
     g.core (GPOS top anchor) is measured from the body, not the leftover mark.
     Vertical placement is unchanged: xf uses y_top, not the ink bbox.
+
+    The unstripped raster is traced separately as the unencoded ligature
+    uni1A0E.i (see main): GSUB ccmp maps nya + U+1A17 to that 1.000 form.
     """
     if key != "nya":
         return g
@@ -301,9 +304,10 @@ def strip_nya_leftover_i_mark(g, key):
     return g
 
 
-def build_glyph(key, g):
+def build_glyph(key, g, strip_leftover=True):
     """Return dict with name, uni, advance, lsb, recording pen, bounds, kind."""
-    g = strip_nya_leftover_i_mark(g, key)
+    if strip_leftover:
+        g = strip_nya_leftover_i_mark(g, key)
     name = "pallawa" if key == "pallawa" else f"uni{UNI[key]:04X}"
     curves = trace_ink(g.rgba)
     if not curves:
@@ -473,6 +477,10 @@ def build_fea(items_by_name):
         "markClass uni1A1B <anchor 0 0> @MC_top;",
         "markClass uni1A18 <anchor 0 0> @MC_bottom;",
         "",
+        "feature ccmp {",
+        "  sub uni1A0E uni1A17 by uni1A0E.i;",
+        "} ccmp;",
+        "",
         "feature mark {",
         "  lookupflag 0;",
     ]
@@ -494,6 +502,14 @@ def build_fea(items_by_name):
         top, bot = base_anchors(item)
         lines.append(
             f"  pos base {item['name']}"
+            f" <anchor {top[0]} {top[1]}> mark @MC_top"
+            f" <anchor {bot[0]} {bot[1]}> mark @MC_bottom;"
+        )
+    liga = items_by_name.get("uni1A0E.i") or items_by_name.get("nya_i")
+    if liga and liga.get("glyph") is not None:
+        top, bot = base_anchors(liga)
+        lines.append(
+            f"  pos base uni1A0E.i"
             f" <anchor {top[0]} {top[1]}> mark @MC_top"
             f" <anchor {bot[0]} {bot[1]}> mark @MC_bottom;"
         )
@@ -659,11 +675,28 @@ def main():
     bases, marks = load_v11b_glyphs()
     print("bases", sorted(bases), "marks", sorted(marks))
     items = []
+    def clone_spec(g):
+        import copy
+        g2 = copy.copy(g)
+        if hasattr(g, "rgba") and g.rgba is not None:
+            g2.rgba = g.rgba.copy()
+        return g2
+
     for key in BASE_KEYS:
         if key not in bases:
             raise SystemExit(f"missing approved base {key}")
+        if key == "nya":
+            # Unstripped 1.000 nya (baked-in i-dot) as the nya+i ligature.
+            liga = build_glyph(key, clone_spec(bases[key]), strip_leftover=False)
+            liga["name"] = "uni1A0E.i"
+            liga["uni"] = None
+            liga["key"] = "nya_i"
+            liga["kind"] = "liga"
         items.append(build_glyph(key, bases[key]))
         print("traced", key, "adv", items[-1]["adv"], "bounds", items[-1]["bounds"])
+        if key == "nya":
+            items.append(liga)
+            print("traced nya+i ligature uni1A0E.i", "adv", liga["adv"], "bounds", liga["bounds"])
     if "pallawa" in bases:
         items.append(build_glyph("pallawa", bases["pallawa"]))
         print("traced pallawa", items[-1]["adv"])

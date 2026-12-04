@@ -3,7 +3,7 @@
 A Lontara (Unicode Buginese) handwriting font traced from the hand in Colliq Pujié’s I La Galigo manuscript,
 **NBG-Boeg 188** (Leiden University Libraries, scans under Public Domain Mark 1.0).
 
-- Family **Colliq Pujie** (display name *Colliq Pujié*), PostScript `ColliqPujie-Regular`, version 1.001
+- Family **Colliq Pujie** (display name *Colliq Pujié*), PostScript `ColliqPujie-Regular`, version 1.002
 - License: **SIL Open Font License 1.1** (`OFL.txt`), Reserved Font Name “Colliq Pujie”
 - Copyright 2026 Johannes Wendy Rostandy / Peterpan Corp
 - Default Lontara typeface on [ilagaligo.com](https://ilagaligo.com/) (since site v95, 2026-12-01)
@@ -23,7 +23,7 @@ A Lontara (Unicode Buginese) handwriting font traced from the hand in Colliq Puj
 
 ## Coverage
 
-U+1A00–U+1A1B (23 consonants, vowel signs i, u, é, o, pepet), U+1A1E pallawa, U+25CC dotted circle, space: 32 glyphs.
+U+1A00–U+1A1B (23 consonants, vowel signs i, u, é, o, pepet), U+1A1E pallawa, U+25CC dotted circle, space: 32 encoded glyphs, plus the unencoded ligature `uni1A0E.i` (nya + i).
 U+1A1F (end of section) is not drawn yet; on the web, give a fallback such as Noto Sans Buginese:
 
 ```css
@@ -40,6 +40,8 @@ U+1A1F (end of section) is not drawn yet; on the web, give a fallback such as No
 - i (U+1A17), u (U+1A18) and pepet (U+1A1B) are zero-width marks placed with GPOS `mark` (mark-to-base);
   each base has its own top/bottom anchor taken from the manuscript strokes. Tall hooks (ga, pa, nga, nra) carry
   the upper mark at the hook tip.
+- nya + i (U+1A0E U+1A17) is a GSUB `ccmp` ligature to `uni1A0E.i`, the 1.000 nya glyph with its baked-in i-dot.
+  No separate i mark is emitted. Plain nya and nya with any other vowel stay on the 1.001 dot-free glyph.
 - é (U+1A19) and o (U+1A1A) are spacing vowel signs. The shaper moves é in front of its consonant; o follows it.
 - There is no `mkmk`: stacking two marks on one base is not handled specially (rare in Lontara).
 - A mark with no base gets the dotted circle (U+25CC) from the shaper.
@@ -84,6 +86,7 @@ python3 source/specimen.py source/specimen-colliq.json ColliqPujie-specimen.png 
 
 ## Changelog
 
+- **1.002** (2026-12-04): *nya* + *i* (ᨎᨗ) ligates to the 1.000 *nya* glyph, which already carries the thin baked-in i-dot, and emits no separate i mark. 1.001 had removed that leftover contour from the base and then placed the generic heavy U+1A17 mark on *nya*, which looked too thick. Plain *nya* and *nya* with u / é / o / pepet stay on the 1.001 dot-free glyph. The i mark on every other consonant is unchanged (it was already the same in 1.000 and 1.001). Future rebuilds produce `uni1A0E.i` from the unstripped *nya* raster and add the `ccmp` ligature in `source/build_font.py`. The surgical patch used for 1.002 is `source/fix_nya_i_liga.py`.
 - **1.001** (2026-12-03): Removed a leftover *i* dot that had been traced into *nya* (U+1A0E). The v11b source pick is a nya+i crop (`nya__1A0E-1A17__50_19_002.png`); `keep_all_crop` kept the mark, so 1.000 drew it as a third contour above the body and placed the GPOS top anchor off that ink. Only that contour and the *nya* top anchor (774 → 447) changed; advance, sidebearings, and every other glyph are unchanged. Future rebuilds strip the leftover mark in `source/build_font.py` before tracing. The surgical patch used for 1.001 is `source/fix_nya_dot.py`.
 
 ## About the name and the claim
